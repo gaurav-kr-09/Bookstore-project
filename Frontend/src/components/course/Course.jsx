@@ -1,7 +1,23 @@
-import list from "../../../public/list.json"
-import Cards from "../shared/Cards"
-import { Link } from "react-router-dom"
+import Cards from "../shared/Cards";
+import { Link } from "react-router-dom";
+import axios from "axios";
+import { useEffect, useState } from "react";
+
 export default function Course() {
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    const getBook = async () => {
+      try {
+        const response = await axios.get("http://localhost:3000/book");
+        setBooks(response.data);
+      } catch (e) {
+        console.log("Error occured:", e)
+      }
+    }
+    getBook();
+  }, []);
+
   return (
     <>
       <div className="max-w-screen-2xl container mx-auto md:px-20 px-4">
@@ -23,12 +39,12 @@ export default function Course() {
         <div className="flex justify-center">
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-7
           ">
-            {list.map(item => (
-              <Cards key={item.id} item={item} />
+            {books.map(item => (
+              <Cards key={item._id} item={item} />
             ))}
           </div>
         </div>
       </div>
     </>
-  )
+  );
 }

@@ -1,13 +1,25 @@
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
+import axios from "axios";
 import { useState, useEffect } from "react";
 
-import list from "../../../public/list.json";
 import Cards from "../shared/Cards";
 
 export default function FreeBook() {
-  const filterData = list.filter((data) => data.category === "Free");
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+  const getBook = async () => {
+    try {
+      const response = await axios.get("http://localhost:3000/book");
+      setBooks(response.data.filter((data) => data.category === "Free"));
+    } catch (e) {
+      console.log("Error occured:", e)
+    }
+  }
+  getBook();
+  }, []);
 
   const [mounted, setMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(
@@ -53,7 +65,7 @@ export default function FreeBook() {
       <div className="max-w-340 container mx-auto md:px-20 px-4 mt-4 mb-10">
         {mounted ? (
           <Slider {...settings}>
-            {filterData.map((item) => (
+            {books.map((item) => (
               <div key={item.id} className="px-2"> 
                 {/* small padding keeps cards centered */}
                 <Cards item={item} />
