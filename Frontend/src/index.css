@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Poppins:wght@500&display=swap');
+
+@import "tailwindcss";
+@plugin "daisyui";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body{
+  font-family: 'Poppins', sans-serif;
+}
+
+.slick-prev,
+.slick-next {
+  z-index: 10 !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.slick-prev {
+  left: -15px !important;
+}
+
+.slick-next {
+  right: -15px !important;
+}
+
+@media (min-width: 950px) {
+  .slick-prev {
+    left: -40px !important;
+  }
+  .slick-next {
+    right: -40px !important;
+  }
+}
