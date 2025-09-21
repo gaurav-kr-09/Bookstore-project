@@ -1,12 +1,14 @@
 import express from "express";
-import dotenv from "dotenv";
+import { configDotenv } from "dotenv";
+import connectToDB from "./database/db.js";
+import bookRoute from "./routes/book-routes.js";
+
 const app = express();
-dotenv.config();
+configDotenv();
+connectToDB();
 
-
-app.get('/', (req, res) => {
-  res.send('GAURAV');
-});
+// Defining routes
+app.use("/book", bookRoute)
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
