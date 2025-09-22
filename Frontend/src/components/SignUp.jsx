@@ -25,6 +25,10 @@ export default function SignUp({theme, setTheme}) {
         console.log(res.data)
         if((res.data)){
           toast.success("Signup successfull");
+          navigate("/");
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000)
         }
         localStorage.setItem("Users", JSON.stringify(res.data.user));
       }).catch((err) => {
