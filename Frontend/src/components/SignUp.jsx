@@ -1,6 +1,8 @@
-import Login from "./Login"
-import Navbar from "./shared/Navbar"
-import { useForm } from "react-hook-form"
+import Login from "./Login";
+import Navbar from "./shared/Navbar";
+import { useForm } from "react-hook-form";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 export default function SignUp({theme, setTheme}) {
   const {
@@ -8,7 +10,27 @@ export default function SignUp({theme, setTheme}) {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const onSubmit = (data) => console.log(data);
+  const onSubmit = async (data) => {
+    const userInfo = {
+      fullname: data.fullname,
+      email: data.email,
+      password: data.password
+    }
+
+    await axios.post("http://localhost:3000/user/signup", userInfo)
+      .then((res) => {
+        console.log(res.data)
+        if((res.data)){
+          toast.success("Signup successfull");
+        }
+        localStorage.setItem("Users", JSON.stringify(res.data.user));
+      }).catch((err) => {
+        if(err.response){
+          console.log(err);
+          toast.error("Error:"+ err.response.data.message);
+        }
+      });
+  }
 
   return (
     <>
@@ -38,9 +60,9 @@ export default function SignUp({theme, setTheme}) {
               placeholder="Enter your full name" 
               className="input dark:bg-gray-900 dark:text-white"
               required
-              {...register("text", { required: true })}
+              {...register("fullname", { required: true })}
             />
-            {errors.textRequired && <span>This field is required</span>} 
+            {errors.fullnameRequired && <span>This field is required</span>} 
           </div>
 
           {/* Email */}

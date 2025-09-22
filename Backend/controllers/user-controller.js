@@ -29,7 +29,12 @@ export const Signup = async (req, res) => {
       await newUser.save();
       res.status(200).json({
         success: true,
-        message: "User Created Successfully"
+        message: "User Created Successfully",
+        user: {
+          _id: newUser._id,
+          fullname: newUser.fullname,
+          email: newUser.email
+        }
       });
     }
   } catch (e) {
