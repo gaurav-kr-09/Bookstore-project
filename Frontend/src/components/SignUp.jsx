@@ -3,8 +3,11 @@ import Navbar from "./shared/Navbar";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 export default function SignUp({theme, setTheme}) {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -45,7 +48,7 @@ export default function SignUp({theme, setTheme}) {
         >
           <button 
             className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-            onClick={() => window.history.back()} // goes back if user clicks X
+            onClick={() => navigate("/")} // goes back if user clicks X
           >
             ✕
           </button>
